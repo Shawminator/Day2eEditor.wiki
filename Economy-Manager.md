@@ -1,36 +1,97 @@
 # Economy Manager
 
-The Economy Manager edits the DayZ Central Economy (CE) of the active project's mission.
+The Economy Manager edits the DayZ Central Economy (CE) and the other mission files of
+the active project: loot, events, spawns, weather, gameplay settings and more.
 
-## Files it edits
+It's always installed. It works on the active project's mission folder
+(`<Project Root>\mpmissions\<mission>`) and profile folder.
 
-| File | What it controls |
+## The window
+
+- **The tree** on the left lists every file it loaded, grouped by type, with each file's
+  entries underneath. Select an entry to edit it on the right.
+- **Right-click** a file or entry for its actions: add, remove and the tools listed below.
+- **Find** searches the tree for text (a class name, for example). **Next** jumps to the
+  next match.
+- **The map** shows positions for spawn points, event spawns, territories and effect areas,
+  using the project's map addon. Install it first: [[Map Addons]].
+
+Saved files go into your project folder and are recorded for the [[DayZ File Manager]]
+to upload.
+
+## What it edits
+
+### Loot and items
+
+| File | What's in it |
 |---|---|
-| `db\types.xml` | Every item's nominal/min counts, lifetime, restock, categories, usage and value flags |
-| `db\events.xml` | Dynamic events: vehicles, helicopter crashes, animals, infected |
-| `cfgspawnabletypes.xml` | Attachments and cargo items spawn with |
-| `cfgrandompresets.xml` | Reusable attachment and cargo presets |
-| `db\globals.xml` | Global CE settings (cleanup timers, limits) |
-| `db\economy.xml` | Which CE systems load and save |
-| `cfgeconomycore.xml` | CE root classes, defaults and extra files (`ce` folders) |
-| `cfglimitsdefinition.xml`, `cfglimitsdefinitionuser.xml` | Categories, tags, usage and value flags |
-| `cfgeventspawns.xml`, `cfgeventgroups.xml` | Where events spawn and grouped spawns |
-| `mapgroupproto.xml`, `mapgrouppos.xml` | Loot positions per building |
-| `cfgplayerspawnpoints.xml` | Fresh-spawn locations |
-| `cfgweather.xml` | Overcast, fog, rain, snowfall, wind and storms |
-| `cfgenvironment.xml`, `env\*_territories.xml` | Animal and infected territories |
+| `db\types.xml` | Every item: nominal and min counts, lifetime, restock, quantity, category, usage, value and tags |
+| `cfgspawnabletypes.xml` | Attachments, cargo, damage and tags items spawn with |
+| `cfgrandompresets.xml` | Reusable attachment and cargo presets for spawnable types |
+| `cfglimitsdefinition.xml` | Categories, tags, usage flags and value flags |
+| `cfglimitsdefinitionuser.xml` | Your own combined usage and value flags |
+| `mapgroupproto.xml` | Loot points and containers per building type |
+| `mapgrouppos.xml` | Where each building is on the map |
 | `cfgignorelist.xml` | Items the CE ignores |
-| `cfggameplay.json` | Gameplay settings, including spawn gear presets |
-| `cfgeffectarea.json` | Contaminated zones |
-| `cfgundergroundtriggers.json` | Underground area lighting triggers |
 
-Files added through `cfgeconomycore.xml` (custom `types`, `events`, `spawnabletypes` and
-`randompresets` files) are loaded and edited with the vanilla ones.
+Extra `types`, `spawnabletypes` and `randompresets` files listed in `cfgeconomycore.xml`
+(the `ce` folders) are loaded alongside the vanilla ones. New ones can be added from
+the tree.
 
-## Working with it
+### Events
 
-- The tree on the left lists the files and their sections; select an entry to edit it.
-- Changes are saved to your project folder and recorded for the [[DayZ File Manager]] to
-  upload.
-- Map-based settings (spawn points, event positions, territories, effect areas) show on
-  the project's map. Install the map first: [[Map Addons]].
+| File | What's in it |
+|---|---|
+| `db\events.xml` | Dynamic events: vehicles, helicopter crashes, animals, infected, and their children |
+| `cfgeventspawns.xml` | Where each event can spawn (positions and zones) |
+| `cfgeventgroups.xml` | Groups of objects spawned together at one event position |
+
+### Players and world
+
+| File | What's in it |
+|---|---|
+| `cfgplayerspawnpoints.xml` | Fresh, hop and travel spawn points, with generator and group settings |
+| `cfggameplay.json` | Gameplay settings: general, player, stamina, base building, UI, map, vehicles and world. Also lists the spawn gear preset files |
+| Spawn gear preset files | Starting loadouts: character types, items and their attachments, quick bar slots, spawn weights |
+| `cfgweather.xml` | Overcast, fog, rain, snowfall, wind direction and strength, storms |
+| `cfgenvironment.xml`, `env\*_territories.xml` | Animal and infected territories and their zones |
+| `cfgeffectarea.json` | Contaminated (gas) zones, with player data |
+| `cfgundergroundtriggers.json` | Underground areas and their lighting triggers |
+| `cfgbunkerbroadcast.json` | Bunker radio broadcasts (Sakhal) |
+
+### Core CE settings
+
+| File | What's in it |
+|---|---|
+| `db\globals.xml` | Global CE values: cleanup timers, limits, respawn settings |
+| `db\economy.xml` | Which CE systems load, save and respawn |
+| `cfgeconomycore.xml` | CE root classes, defaults and extra CE files |
+
+## Tools
+
+| Tool | Where | What it does |
+|---|---|---|
+| Update Types From XML | Right-click a types file | Adds items from another `types.xml` (a mod's, for example) that aren't in yours yet. Existing items are left alone; a message lists what was added |
+| Add From Dump Attach | Right-click a spawnable type | Picks attachments for the item from the attachment dump (see below) |
+| Import Position and create Eventgroup | Event group positions | Reads positions from an Expansion `.map` file, an Object Spawner `.json` or a DayZ Editor `.dze`, and makes an event group from them |
+| Export Group Spawn | Event groups | Saves an event group's objects to one of those formats |
+| Remove Unused Event Spawns / Group Spawns | Event spawns | Removes spawn entries no event uses |
+| Remove All Y / A from positions | Right-click an event spawn | Removes the height (`y`) or the angle (`a`) from all its positions, so the game works them out |
+| Set To Default | Some settings | Puts an entry back to its default |
+
+## Mission scripts
+
+The tree also lists the mission's script files, such as `init.c`. Right-click for:
+
+- **Add GetXYZ**: adds the script that makes the server write `map_output.txt` to its
+  profile folder. It's used to make a map for a custom map: see [[Map Addons]].
+- **Add Universal Attachment Dump**: adds the script that makes the server write
+  `UniversalAttachments.json` to its profile folder. The file lists every item's attachment
+  slots and what fits them, for **Add From Dump Attach** above.
+- **Remove**: takes either script out again.
+- **Open External**: opens the script in an editor of your choice.
+
+To use a script: add it, upload `init.c` with the [[DayZ File Manager]], start the server
+once, then download the file with **Download > Download Map Output** or
+**Download > Download Attachment Dump**. Remove the script afterwards so the server
+doesn't redo the work on every start.

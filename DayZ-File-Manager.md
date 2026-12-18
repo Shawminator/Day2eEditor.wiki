@@ -26,7 +26,7 @@ someone else (or the server itself) changed a file since then.
 | Connection | Set up Remote Root | Browse the server and choose its root folder: the one that holds `mpmissions` and the profile folder. Saved as the project's Server Root. **Required before the first download** |
 | Download | Download All | Copy the server's mission and profile files into your project |
 | Download | Download Map Output | Fetch `map_output.txt` from the server's profile folder (for [[Map Addons]]) |
-| Download | Download Attachment Dump | Fetch `DumpAttatch.json` from the server's profile folder |
+| Download | Download Attachment Dump | Fetch `UniversalAttachments.json` (the attachment dump the [[Economy Manager]] uses) from the server's profile folder |
 | Sync To Server | Upload All | Send every listed change to the server |
 | Sync To Server | Upload Checked | Send only the ticked files |
 | Sync from Server | Check for Changes on Server | Compare the server with your last sync and list what changed there |
