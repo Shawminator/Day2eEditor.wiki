@@ -25,7 +25,10 @@ The **Projects** list shows every project. Select one to see and change its deta
 ## Server connection
 
 Each project has its own **Server Connection Settings**: protocol (FTP, FTPS or SFTP),
-host, port, username, password and the server root folder. Passwords are stored on your
+host, port, username, password and the **Server Root**: the folder on the server that
+holds `mpmissions` and the profile folder. If you don't know it, leave it empty and
+pick it by browsing the server with **Connection > Set up Remote Root** in the
+[[DayZ File Manager]]. Passwords are stored on your
 PC with the project. The 🙈 button shows or hides the password.
 
 ## Plugins

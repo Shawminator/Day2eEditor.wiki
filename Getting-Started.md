@@ -32,22 +32,37 @@ In the Project Manager's **Server Connection Settings**, enter:
   they support. SFTP and FTPS keep your password safe on the way.
 - **Host**, **Port** (21 for FTP and FTPS, 22 for SFTP), **Username**, **Password**
 - **Server Root**: the folder on the server that holds `mpmissions` and the profile
-  folder. For many hosts this is `/` or the server's own folder.
+  folder. If you don't know it, leave it empty: you'll pick it in step 3.
 
 Click **Save Changes**, then **Set as Active**.
 
-## 3. Download the server's files
+## 3. Set the server root
+
+This step is required: every download and upload finds the server's files from the
+Server Root, as `<Server Root>/mpmissions/<mission>` and `<Server Root>/<profile>`.
 
 1. Open **DayZ File Manager**.
-2. Use **Connection > Test Connection** to check the details work.
-3. Use **Download > Download All** to copy the server's files into your project.
+2. Use **Connection > Test Connection** to check the connection details work.
+3. Use **Connection > Set up Remote Root**. A browser of your server opens:
+   - Double-click folders to go into them, and `..` to go back up.
+   - Go into the folder that **contains** `mpmissions` and your profile folder. Don't go
+     into `mpmissions` itself.
+   - Click **+** to put that folder in the **Root Folder** box, then **Continue**.
 
-## 4. Edit
+The folder is saved as the project's Server Root, and shows in the Project Manager. If
+`mpmissions` is at the very top of your server, leave the Root Folder box empty.
+
+## 4. Download the server's files
+
+In **DayZ File Manager**, use **Download > Download All** to copy the server's mission
+and profile folders into your project. This replaces what's in those folders on your PC.
+
+## 5. Edit
 
 Open **Economy Manager**, or **Expansion Manager** for Expansion servers, and make your
 changes. Each file you save is recorded as waiting to upload.
 
-## 5. Upload
+## 6. Upload
 
 Back in **DayZ File Manager**, the changed files are listed. Use **Sync To Server > Upload All**, or
 tick files and use **Sync To Server > Upload Checked**. Restart the DayZ server to load the changes.
