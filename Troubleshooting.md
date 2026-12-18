@@ -4,9 +4,22 @@
 Install the [.NET 9 Desktop Runtime (x64)](https://dotnet.microsoft.com/download/dotnet/9.0).
 
 **Updates fail every time, or files can't be written.**
-The editor's folder must be writable. Move it out of `Program Files` to somewhere like
-`Documents\Day2eEditor`. Some antivirus programs lock freshly downloaded DLLs: allow
-the folder.
+The editor's folder must be writable and not synced. Move the whole folder out of
+`Program Files`, and out of OneDrive-synced folders like `Documents` and `Desktop`, to
+somewhere like `C:\Day2eEditor`. See [Where to install](Installation#where-to-install).
+Some antivirus programs lock freshly downloaded DLLs: allow the folder.
+
+**Projects or settings seem to go back to an old state, or files like
+`projects-PCNAME.json` appear.**
+The folder is synced by OneDrive (or a similar service), which made a second copy while
+the editor was saving. Close the editor, move its folder and your project folders out of
+the synced folder, keep the newest copy of each file under its original name, and delete
+the extra copies.
+
+**"Failed to load plugin", or a plugin vanishes, on a PC that uses OneDrive.**
+OneDrive's Files On-Demand may have turned the DLL into an online-only placeholder.
+Move the editor out of the synced folder, or right-click the folder and choose
+**Always keep on this device**.
 
 **A plugin is missing from the main window.**
 Install it from the [[Project Manager]]'s Plugins list, then restart the editor.

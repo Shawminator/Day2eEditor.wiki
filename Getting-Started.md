@@ -11,7 +11,9 @@ files, plus how to connect to the server.
 2. Fill in the project details:
    - **Project Name**: anything you like.
    - **Project Root**: the folder on your PC for this server's files. It holds
-     `mpmissions\<mission>` and your profile folder, like the server itself.
+     `mpmissions\<mission>` and your profile folder, like the server itself. Pick a
+     folder outside OneDrive, such as `C:\DayZProjects\MyServer`: see
+     [Where to install](Installation#where-to-install).
    - **MPMission Path**: the mission folder name, e.g. `dayzOffline.chernarusplus`.
    - **Profile Path**: the profile folder name.
    - **Project Type**: **Create Blank** for an empty project you'll download into, or
