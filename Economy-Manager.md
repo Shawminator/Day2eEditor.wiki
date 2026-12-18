@@ -71,11 +71,12 @@ the tree.
 
 | Tool | Where | What it does |
 |---|---|---|
-| Update Types From XML | Right-click a types file | Adds items from another `types.xml` (a mod's, for example) that aren't in yours yet. Existing items are left alone; a message lists what was added |
-| Add From Dump Attach | Right-click a spawnable type | Picks attachments for the item from the attachment dump (see below) |
-| Import Position and create Eventgroup | Event group positions | Reads positions from an Expansion `.map` file, an Object Spawner `.json` or a DayZ Editor `.dze`, and makes an event group from them |
-| Export Group Spawn | Event groups | Saves an event group's objects to one of those formats |
-| Remove Unused Event Spawns / Group Spawns | Event spawns | Removes spawn entries no event uses |
+| Update Types From XML | Right-click a types file | Adds items from another `types.xml` (a mod's, for example). An item that's already in **any** of your types files is skipped, ignoring upper/lower case, so a classname never ends up in two files. Saves the types files only, then lists what was added and what was skipped |
+| Add From Dump Attach | Right-click a spawnable type | Picks attachments for the item from the attachment dump (see below). Replaces the item's existing attachments; **Cancel** in the preview leaves them as they were |
+| Import position | Right-click an event spawn | Reads positions from an Expansion `.map` file, an Object Spawner `.json` or a DayZ Editor `.dze`. Asks whether to replace the existing positions or add to them. A file with a bad line is rejected with the line number, and nothing is imported |
+| Import Position and create Eventgroup | Right-click an event spawn | Same file types, several at once. Each file becomes one event group, placed at its first object. All the files are checked before anything is added |
+| Export Position | Right-click an event spawn | Saves its positions as a `.map` or Object Spawner `.json`. For an event made of event groups, writes one file per group with the group's objects; positions whose group is missing are skipped and listed |
+| Remove Unused Event Spawns / Group Spawns | Right-click the Events heading | Lists the event spawns no event uses, or the event groups no position uses, and asks before removing them |
 | Remove All Y / A from positions | Right-click an event spawn | Removes the height (`y`) or the angle (`a`) from all its positions, so the game works them out |
 | Set To Default | Some settings | Puts an entry back to its default |
 
